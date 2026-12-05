@@ -224,7 +224,7 @@ function render(videos){
     const thumb = document.createElement('div');
     thumb.className = 'thumbnail';
     const img = document.createElement('img');
-    img.src = v.thumbnail || '';
+    img.src = v.id ? (API_BASE + '/thumb/' + v.id) : (v.thumbnail || '');
     img.loading = 'lazy';
     img.onerror = () => { img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect fill="%23212121" width="320" height="180"/><text x="50%25" y="50%25" fill="%23666" font-size="14" text-anchor="middle">No thumbnail</text></svg>'; };
     thumb.appendChild(img);
