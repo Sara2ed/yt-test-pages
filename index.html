@@ -1,1 +1,322 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>GitHub Pages Test</title></head><body><h1>GitHub Pages OK</h1><p>If you see this without VPN, github.io is NOT blocked.</p></body></html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube</title>
+<style>
+:root{--bg:#0f0f0f;--surface:#212121;--surface-hover:#3f3f3f;--text:#f1f1f1;--text-secondary:#aaa;--accent:#ff0000;--chip:#272727;--chip-hover:#3f3f3f;--border:#303030}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif;font-size:14px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--bg);display:flex;align-items:center;padding:0 16px;gap:16px;z-index:100;border-bottom:1px solid var(--border)}
+.menu-btn{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.menu-btn:hover{background:var(--surface-hover)}
+.logo{display:flex;align-items:center;gap:4px;font-weight:700;font-size:20px;letter-spacing:-1px;text-decoration:none;color:var(--text)}
+.logo svg{width:30px;height:22px}
+.search-box{flex:1;max-width:640px;margin:0 auto;display:flex;align-items:center}
+.search-input{flex:1;background:#121212;border:1px solid var(--border);border-radius:20px 0 0 20px;padding:8px 16px;color:var(--text);font-size:16px;outline:none}
+.search-input:focus{border-color:#1c62b9}
+.search-btn{background:var(--surface);border:1px solid var(--border);border-left:none;border-radius:0 20px 20px 0;width:64px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.search-btn:hover{background:var(--surface-hover)}
+.header-right{display:flex;gap:8px;align-items:center}
+.icon-btn{background:none;border:none;color:var(--text);width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
+.icon-btn:hover{background:var(--surface-hover)}
+.avatar{width:32px;height:32px;border-radius:50%;background:#7b1fa2;display:flex;align-items:center;justify-content:center;font-weight:500}
+.sidebar{position:fixed;top:56px;left:0;bottom:0;width:240px;background:var(--bg);overflow-y:auto;padding:12px;z-index:90;transition:width .2s}
+.sidebar.collapsed{width:72px}
+.sidebar-item{display:flex;align-items:center;gap:24px;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:400}
+.sidebar-item:hover{background:var(--surface)}
+.sidebar-item.active{background:var(--surface);font-weight:500}
+.sidebar-item svg{width:24px;height:24px;flex-shrink:0}
+.sidebar-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar.collapsed .sidebar-item span{display:none}
+.sidebar.collapsed .sidebar-item{justify-content:center;padding:8px}
+.sidebar-section{border-top:1px solid var(--border);margin:12px 0;padding-top:12px}
+.sidebar-title{padding:8px 12px;font-size:16px;font-weight:600}
+.sidebar-footer{padding:16px 12px;font-size:12px;color:var(--text-secondary);line-height:1.6}
+.main{margin-right:240px;margin-top:56px;padding:24px;transition:margin-right .2s}
+.main.expanded{margin-right:72px}
+.chips{display:flex;gap:12px;margin-bottom:24px;overflow-x:auto;padding-bottom:8px}
+.chip{background:var(--chip);border:none;border-radius:8px;padding:8px 12px;color:var(--text);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{background:var(--chip-hover)}
+.chip.active{background:var(--text);color:var(--bg)}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px 16px}
+.video-card{cursor:pointer}
+.video-card:focus{outline:2px solid var(--accent);border-radius:8px}
+.video-card:hover .thumbnail img{border-radius:0}
+.thumbnail{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface)}
+.thumbnail img{width:100%;height:100%;object-fit:cover}
+.duration{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.8);color:#fff;padding:2px 4px;border-radius:4px;font-size:12px;font-weight:500}
+.video-info{display:flex;gap:12px;margin-top:12px}
+.channel-avatar{width:36px;height:36px;border-radius:50%;background:var(--surface);flex-shrink:0}
+.video-text{flex:1;min-width:0}
+.video-title{font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.video-channel{color:var(--text-secondary);font-size:13px}
+.video-channel:hover{color:var(--text)}
+.video-views{color:var(--text-secondary);font-size:13px}
+.player-page{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;overflow-y:auto}
+.player-page.active{display:block}
+.player-header{position:sticky;top:0;height:56px;background:var(--bg);display:flex;align-items:center;padding:0 16px;gap:16px;z-index:10;border-bottom:1px solid var(--border)}
+.player-back{background:none;border:none;color:var(--text);font-size:24px;cursor:pointer;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.player-back:hover{background:var(--surface-hover)}
+.player-content{max-width:1280px;margin:0 auto;padding:16px}
+.player-video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+.player-title{font-size:20px;font-weight:600;margin:12px 0}
+.player-channel{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.player-channel .channel-avatar{width:40px;height:40px}
+.player-channel-info{flex:1}
+.player-channel-name{font-weight:500}
+.player-subs{color:var(--text-secondary);font-size:13px}
+.player-subscribe{background:var(--text);color:var(--bg);border:none;border-radius:20px;padding:8px 16px;font-weight:500;cursor:pointer}
+.player-desc{margin-top:16px;background:var(--surface);border-radius:12px;padding:12px}
+.player-desc-text{line-height:1.6}
+.loading{display:flex;align-items:center;justify-content:center;height:200px;color:var(--text-secondary)}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-msg{background:var(--surface);border-radius:12px;padding:24px;text-align:center;margin:24px auto;max-width:600px}
+.error-msg h3{margin-bottom:8px}
+.error-msg p{color:var(--text-secondary);line-height:1.6}
+.error-msg button{margin-top:12px;padding:8px 16px;background:var(--accent);color:var(--bg);border:none;border-radius:4px;cursor:pointer}
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{margin-right:0}
+  .video-grid{grid-template-columns:1fr}
+  .search-box{max-width:none}
+  .header-right .icon-btn:not(:last-child){display:none}
+}
+*:focus{outline:2px solid var(--accent);outline-offset:2px}
+button:focus, a:focus, input:focus, .video-card:focus{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="header">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <a href="#" class="logo" onclick="goHome();return false;">
+    <svg viewBox="0 0 30 22"><rect x="0" y="0" width="30" height="22" rx="5" fill="#ff0000"/><polygon points="12,5 22,11 12,17" fill="#fff"/></svg>
+    <span>YouTube</span>
+  </a>
+  <div class="search-box">
+    <input class="search-input" id="searchInput" type="search" placeholder="جستجو" onkeydown="if(event.key==='Enter')doSearch()">
+    <button class="search-btn" onclick="doSearch()">🔍</button>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" title="Notifications">🔔</button>
+    <div class="avatar">S</div>
+  </div>
+</div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-item active" onclick="goHome()">🏠 <span>Home</span></div>
+  <div class="sidebar-item">🔥 <span>Trending</span></div>
+  <div class="sidebar-section"></div>
+  <div class="sidebar-item">📺 <span>Subscriptions</span></div>
+  <div class="sidebar-section"></div>
+  <div class="sidebar-title">You</div>
+  <div class="sidebar-item">📜 <span>History</span></div>
+  <div class="sidebar-item">▶️ <span>Playlists</span></div>
+  <div class="sidebar-item">⏱️ <span>Watch Later</span></div>
+  <div class="sidebar-section"></div>
+  <div class="sidebar-title">Explore</div>
+  <div class="sidebar-item">🎵 <span>Music</span></div>
+  <div class="sidebar-item">🎮 <span>Gaming</span></div>
+  <div class="sidebar-item">📰 <span>News</span></div>
+  <div class="sidebar-item">🏆 <span>Sports</span></div>
+  <div class="sidebar-footer">
+    <b>About Press Copyright</b><br>
+    Creators Advertise Developers<br>
+    Terms Privacy Policy & Safety<br>
+    How YouTube works<br>
+    Test new features<br><br>
+    © 2026 Google LLC
+  </div>
+</div>
+<div class="main" id="main">
+  <div class="chips" id="chips">
+    <button class="chip active">All</button>
+    <button class="chip">Music</button>
+    <button class="chip">Gaming</button>
+    <button class="chip">News</button>
+    <button class="chip">Sports</button>
+    <button class="chip">Movies</button>
+    <button class="chip">Live</button>
+    <button class="chip">Learning</button>
+    <button class="chip">Fashion</button>
+    <button class="chip">Tech</button>
+  </div>
+  <div class="video-grid" id="videoGrid">
+    <div class="loading"><div class="spinner"></div></div>
+  </div>
+</div>
+<div class="player-page" id="playerPage">
+  <div class="player-header">
+    <button class="player-back" onclick="closePlayer()">←</button>
+    <span style="font-weight:600;font-size:16px">YouTube</span>
+  </div>
+  <div class="player-content">
+    <video class="player-video" id="playerVideo" controls playsinline></video>
+    <div id="playerError"></div>
+    <div class="player-title" id="playerTitle"></div>
+    <div class="player-channel">
+      <div class="channel-avatar"></div>
+      <div class="player-channel-info">
+        <div class="player-channel-name" id="playerChannel"></div>
+        <div class="player-subs" id="playerSubs"></div>
+      </div>
+      <button class="player-subscribe" onclick="toggleSubscribe()">Subscribe</button>
+    </div>
+    <div class="player-desc">
+      <div class="player-desc-text" id="playerDesc"></div>
+    </div>
+  </div>
+</div>
+<script>
+const API_BASE = '';
+let currentVideos = [];
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('collapsed');
+  document.getElementById('main').classList.toggle('expanded');
+}
+function goHome(){ closePlayer(); loadHome(); }
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim();
+  if(q) search(q);
+}
+async function loadHome(){
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try{
+    const r = await fetch(API_BASE + '/api/v1/trending');
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    currentVideos = d.results || [];
+    render(currentVideos);
+  }catch(e){
+    grid.innerHTML = '<div class="error-msg"><h3>خطا در بارگذاری</h3><p>'+e.message+'</p><button onclick="loadHome()">تلاش مجدد</button></div>';
+  }
+}
+async function search(q){
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try{
+    const r = await fetch(API_BASE + '/api/v1/search?q=' + encodeURIComponent(q));
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    currentVideos = d.results || [];
+    render(currentVideos);
+  }catch(e){
+    grid.innerHTML = '<div class="error-msg"><h3>خطا در جستجو</h3><p>'+e.message+'</p><button onclick="search(\\''+q.replace(/'/g,"\\\\'")+'\\')">تلاش مجدد</button></div>';
+  }
+}
+function render(videos){
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = '';
+  if(!videos.length){
+    grid.innerHTML = '<div class="error-msg"><p>نتیجه‌ای یافت نشد</p></div>';
+    return;
+  }
+  videos.forEach((v,i)=>{
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.tabIndex = 0;
+    card.onclick = () => openPlayer(i);
+    card.onkeydown = (e) => { if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPlayer(i); } };
+    const thumb = document.createElement('div');
+    thumb.className = 'thumbnail';
+    const img = document.createElement('img');
+    img.src = v.thumbnail || '';
+    img.loading = 'lazy';
+    img.onerror = () => { img.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect fill="%23212121" width="320" height="180"/><text x="50%25" y="50%25" fill="%23666" font-size="14" text-anchor="middle">No thumbnail</text></svg>'; };
+    thumb.appendChild(img);
+    const info = document.createElement('div');
+    info.className = 'video-info';
+    const av = document.createElement('div');
+    av.className = 'channel-avatar';
+    const text = document.createElement('div');
+    text.className = 'video-text';
+    const title = document.createElement('div');
+    title.className = 'video-title';
+    title.textContent = v.title || 'بدون عنوان';
+    const ch = document.createElement('div');
+    ch.className = 'video-channel';
+    ch.textContent = v.author || 'بدون کانال';
+    const views = document.createElement('div');
+    views.className = 'video-views';
+    views.textContent = (v.views || '0') + ' بازدید';
+    text.appendChild(title);
+    text.appendChild(ch);
+    text.appendChild(views);
+    info.appendChild(av);
+    info.appendChild(text);
+    card.appendChild(thumb);
+    card.appendChild(info);
+    grid.appendChild(card);
+  });
+}
+async function openPlayer(i){
+  const v = currentVideos[i];
+  if(!v) return;
+  document.getElementById('playerPage').classList.add('active');
+  document.getElementById('playerTitle').textContent = v.title || '';
+  document.getElementById('playerChannel').textContent = v.author || '';
+  document.getElementById('playerSubs').textContent = 'کانال';
+  document.getElementById('playerDesc').textContent = 'در حال بارگذاری...';
+  const video = document.getElementById('playerVideo');
+  video.src = '';
+  video.style.display = '';
+  const err = document.getElementById('playerError');
+  if(err) err.innerHTML = '';
+  try{
+    video.src = API_BASE + '/stream/' + v.id;
+    video.play().catch(()=>{});
+    fetch(API_BASE + '/api/v1/video/' + v.id)
+      .then(r => r.json())
+      .then(d => {
+        const desc = d.video?.title || v.title || '';
+        document.getElementById('playerDesc').textContent = desc;
+      })
+      .catch(()=>{
+        document.getElementById('playerDesc').textContent = v.title || 'بدون توضیحات';
+      });
+  }catch(e){
+    showPlayerError(e.message);
+  }
+}
+function showPlayerError(msg){
+  const video = document.getElementById('playerVideo');
+  video.style.display = 'none';
+  const err = document.getElementById('playerError');
+  err.innerHTML = '<div class="error-msg"><h3>پخش ویدیو ممکن نیست</h3><p>'+msg+'</p><button onclick="closePlayer()">بازگشت</button></div>';
+}
+function closePlayer(){
+  document.getElementById('playerPage').classList.remove('active');
+  const video = document.getElementById('playerVideo');
+  video.pause();
+  video.src = '';
+  video.style.display = '';
+  const err = document.getElementById('playerError');
+  if(err) err.innerHTML = '';
+}
+function toggleSubscribe(){
+  const btn = document.querySelector('.player-subscribe');
+  if(btn.textContent === 'Subscribe'){
+    btn.textContent = 'Subscribed';
+  } else {
+    btn.textContent = 'Subscribe';
+  }
+}
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') closePlayer();
+});
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const q = chip.textContent === 'All' ? '' : chip.textContent;
+    if(q) search(q); else loadHome();
+  };
+});
+loadHome();
+</script>
+</body>
+</html>
